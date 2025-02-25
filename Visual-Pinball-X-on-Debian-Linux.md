@@ -76,7 +76,7 @@ cd vpinball/standalone/linux-x64
 cd ../..
 cp standalone/cmake/CMakeLists_gl-linux-x64.txt CMakeLists.txt
 cmake -DCMAKE_BUILD_TYPE=Release -B build
-cmake --build build -- -j 10
+cmake --build build -- -j$(nproc)
 </code></pre>
 
 That's it! You are ready to play some pinball!
