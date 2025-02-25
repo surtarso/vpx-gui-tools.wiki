@@ -1,8 +1,8 @@
 # Visual Pinball X on Linux
 
-*Disclaimer* : This was built using Debian 12 x86_64 on a Ryzen 5 4600G, RX 550 4gb (and/or Vega 7 APU), 16gb ddr4 with 3 monitors plugged in @1080 using VPX 10.8.0. I had +ZERO performance problems+ running any table and they all loaded crazy fast.
+*Disclaimer* : This was built using Debian 12 x86_64 on a Ryzen 5 4600G, RX 550 4gb (and/or Vega 7 APU), 16gb ddr4 with 3 monitors plugged in @1080 using VPX 10.8.0. I had *ZERO performance problems* running any table and they all loaded crazy fast.
 Took me a while to figure this all out and there are still lots to add if you dig deeper (real DMD's, toys, dip switches etc). The files for a complete table are all over the internet and I left links to download them on the bottom of this document. If you're planning to play in desktop mode on a single monitor the steps are much easier to get there. You'll figure it out! =)
-Hopefully this will get VPX up and +running natively on Linux+! No _Wine_, no compromises*.
+Hopefully this will get VPX up and *running natively on Linux*! No _Wine_, no compromises*.
 
 ## Table of Contents
 
@@ -29,21 +29,21 @@ _This is how it works._
 
 ## Basic Terms:
 
-*Playfield* - The graphical representation of the pinball table. Where the ball rolls.
+**Playfield** - The graphical representation of the pinball table. Where the ball rolls.
 - Types: Desktop (default), Fullscreen (Multi-window/Cabinet) and FSS (Full Single Screen).
 
-*B2S* - The backglass. This is the top portion of the pinball, usually above the DMD. It also keeps the score on tables without a DMD. In VPX it uses the Directb2s for animated backglass. *You ONLY need a backglass on 2/3 monitors cabinet setup!*
+**B2S** - The backglass. This is the top portion of the pinball, usually above the DMD. It also keeps the score on tables without a DMD. In VPX it uses the Directb2s for animated backglass. *You ONLY need a backglass on 2/3 monitors cabinet setup!*
 
-*DMD* - Dot Matrix Display. These can be used with real dot matrix displays or emulated digitally. In VPX it uses FlexDMD (for FlexDMD and UltraDMD) and B2SDMD for b2s-DMD's in digital displays and Pixelcade/ZeDMD for real dot-matrix screens.
+**DMD** - Dot Matrix Display. These can be used with real dot matrix displays or emulated digitally. In VPX it uses FlexDMD (for FlexDMD and UltraDMD) and B2SDMD for b2s-DMD's in digital displays and Pixelcade/ZeDMD for real dot-matrix screens.
 
-*Table Types* :
+**Table Types** :
 - Originals: Tables made from scratch on VStudio and VPX editor without a relation from an existing real table
 - Recreations: Tables made to look like exact copies of existing real tables. (These might need a rom)
 - VPinMAME Originals: Tables made from scratch using a real table as basis. Requires the rom from the original table.
 - VPinMAME Recreations: Tables made to look like exact copies of existing real tables. Requires the table rom.
 - MOD tables (original/recreations): Tables with modifications from its original counterparts, but not enought to be considered a new table. Added features, different graphics etc.
 
-*Machine Types* :
+**Machine Types** :
 - EM: Electro-Mechanical, the 1st pinball machines with just relays. Scores are on the backglass.
 - SS: Solid State, more modern (than EM) machines with dot matrix display.
 - LCD: LCD screen based backglass machines.
@@ -99,7 +99,7 @@ cd build/
 ./VPinballX_GL -play tables/Tom_and_Jerry/tomandjerry.vpx
 </code></pre>
 
-You can also use a simple "TUI":https://github.com/francisdb/vpxtool or "GUI":https://github.com/surtarso/vpx-frontend to ease the process or look for a full frontend solution like *Batocera* or *PinballY*.
+You can also use a simple [TUI](https://github.com/francisdb/vpxtool) or [GUI](https://github.com/surtarso/vpx-frontend) to ease the process or look for a full frontend solution like *Batocera* or *PinballY*.
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
@@ -206,27 +206,27 @@ So the most basic structure should look like this: (a table, a backglass and a r
 
 ![clipboard-202502151402-mnk3e](https://github.com/user-attachments/assets/f1333733-7b87-4fb7-a2a3-3475b7517b98)
 
-#### *IMPORTANT!*
+#### **IMPORTANT!**
 
-- +PinMAME files+:
-- *libpinmame (or VPinMAME) related files (nvram, altsounds, samples etc) should be place inside pinmame/ in table_name/ folder.*
+- PinMAME files:
+**libpinmame (or VPinMAME) related files (nvram, altsounds, samples etc) should be place inside pinmame/ in table_name/ folder.**
 _General use files like machine boots can be placed in ~/.pinmame/ and will be used by all tables, but that goes against "portable tables" philosophy._
 
 - +Naming convention+:
 Table folders can be named anything you want.
-!! *The table .vpx, .directb2s, .vbs and .ini files must be named exactly the same.* (any name you want)!!
-!! *Roms and Music files should NOT be renamed.* !!
+!! **The table .vpx, .directb2s, .vbs and .ini files must be named exactly the same.** (any name you want)!!
+!! **Roms and Music files should NOT be renamed.** !!
 
-- +Music files+:
+- Music files:
 Music files can be place alongside the .vpx _OR_
 you can create a music/ folder in the table_name/ folder. _OR_
 on a Music/ folder on the same place the executable VPinballX_GL is. (not recommended for portability)
 Any will work.
 
-!! *Some tables require a specific path for music, so just check the log if it isn't playing.* !!
+!! **Some tables require a specific path for music, so just check the log if it isn't playing.** !!
 eg: Yellow Submarine table requires audio to be in: tables/table_name/EM/YELLOW/allmusic.mp3
 
-- +Table portability+:
+- Table portability:
 For portability, keep everything inside the table_name/ main folder. This will make backing up or sharing a table extremely easy.
 _Cool fact about making the tables portable is that you can zip the table_name/ folder and rename the .zip extension to .vpxz and use it on mobile VPX_ ; )
 
@@ -235,7 +235,7 @@ _This is how the structure should look like to be easily portable._
 ![clipboard-202502152251-frp75](https://github.com/user-attachments/assets/09beecdf-76ee-486c-8dfe-83d49931cd6f)
 
 You don't need ALL those files to get the tables to run.
-*A .vpx (and a ROM file if needed) is enough to play a table.* (in Desktop mode)
+**A .vpx (and a ROM file if needed) is enough to play a table.** (in Desktop mode)
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
@@ -253,7 +253,7 @@ Extracting the table script:
 
 This will extract a .vbs file alongside the .vpx file. Its a Visual Basic script and can be open on any text editor.
 This file should have the exact same name as the .vpx for VPX to read it.
-With the file open, *use the "find and replace" function of the editor to replace all 'wmv' occurrences with 'gif'.*
+With the file open, **use the "find and replace" function of the editor to replace all 'wmv' occurrences with 'gif'.**
 Save and exit.
 
 Navigate to the game.UltraDMD folder where the videos are.
@@ -269,10 +269,10 @@ Now enjoy UltraDMD tables! Playback should work just fine.
 
 ##### IMPORTANT!
 
-*Since Linux is case sensitive, if your assets are not loading, check the log on the running terminal for what the table is looking for.*
+**Since Linux is case sensitive, if your assets are not loading, check the log on the running terminal for what the table is looking for.**
 For example, the Diablo 3 table ships with "Diablo.UltraDMD" but must be renamed to "diablo.UltraDMD" for it to be found in Linux.
 The table name does not need to match the game name in the UltraDMD folder. So diablo.UltraDMD will be read if your table is named "Diablo Pinball (JP 2024).vpx".
-*Do not change the NAME of "game".UltraDMD folders tho, since the scripts rely on it.*
+**Do not change the NAME of "game".UltraDMD folders tho, since the scripts rely on it.**
 
 ### - Table Aliases:
 
@@ -282,7 +282,7 @@ _In Windows, table aliases are stored in a file called VPMAlias.txt._ *This file
 To (not) use alias in Linux we have to edit the .vbs file from the table and remove the alias.
 Since we have each ROM in a exclusive "portable table" structure, we don't need alias anyway.
 
-+Using the _Beetle Juice_ table as an example, to avoid conflict with other tables that based on _Iron Maiden_ Table, like _Evil Dead 2_ , do the following steps:+
+Using the _Beetle Juice_ table as an example, to avoid conflict with other tables that based on _Iron Maiden_ Table, like _Evil Dead 2_ , do the following steps:
 
 1. Extract the .vbs file from the table .vpx file
 <pre><code class="shell">
@@ -313,20 +313,20 @@ The altsound structure is a folder with the ROM name inside table_name/pinmame/a
 
 *There are 3 types of altsound packs* : (from altsound.ini)
 
-- +Legacy+ : The original AltSound format that parses a file/folder structure similar to the PinSound system. It is no longer used for new AltSound packages. These have a common structure of many folders (sfx, music, voice etc) inside the altsound/ROM_name/ folder.
+- Legacy : The original AltSound format that parses a file/folder structure similar to the PinSound system. It is no longer used for new AltSound packages. These have a common structure of many folders (sfx, music, voice etc) inside the altsound/ROM_name/ folder.
 
 ![clipboard-202502170840-khbmt](https://github.com/user-attachments/assets/54eb10a9-ba39-4aab-9288-0d986052324d)
 
 _"tomy_400" is the name of the table's ROM (tomy_400.zip)._
 
-- +AltSound+ : a CSV-based format designed as a replacement for the PinSound format. This format defines samples according to "channels" with loosely defined behaviors controlled by the associated metadata "gain", "ducking", "stop", and "loop" fields. This is the format currently used by most AltSound authors. These have no folder structure inside table_name/ROM_name/ folder.
+- AltSound : a CSV-based format designed as a replacement for the PinSound format. This format defines samples according to "channels" with loosely defined behaviors controlled by the associated metadata "gain", "ducking", "stop", and "loop" fields. This is the format currently used by most AltSound authors. These have no folder structure inside table_name/ROM_name/ folder.
 
-- +G-Sound+  : a new CSV-based format that defines samples according to contextual types, allowing for more intuitively designed AltSound packages. General playback behavior is dictated by the assigned type. Behaviors can evolve without the need for adding additional CSV fields, and the combinatorial complexity that comes with it.
+- G-Sound : a new CSV-based format that defines samples according to contextual types, allowing for more intuitively designed AltSound packages. General playback behavior is dictated by the assigned type. Behaviors can evolve without the need for adding additional CSV fields, and the combinatorial complexity that comes with it.
 NOTE: This option requires the new g-sound.csv format
 
 #### Usage:
 
-Using _The Who's Tommy Pinball Wizard_ table as example, +I had no luck using 'legacy' sound packs+. The files were being correctly read and loaded but no sound would come out and BASS was spitting a "no available channel" error (`ERROR: BASS initialization error: BASS_ERROR_NOCHAN`).
+Using _The Who's Tommy Pinball Wizard_ table as example, **I had no luck using 'legacy' sound packs**. The files were being correctly read and loaded but no sound would come out and BASS was spitting a "no available channel" error (`ERROR: BASS initialization error: BASS_ERROR_NOCHAN`).
 So I tried the 'AltSound' method, using a .csv file. *You need to change from 'legacy' to AltSound in the altsound.ini file inside the table_name/pinmame/altsound/'rom_name'/ folder!*
 
 <pre><code class="shell">
@@ -347,23 +347,23 @@ Although this method made it all work, new music plays and sound effects work, t
 
 VPX (windows) controls not all work. The "F's" (f1, f2 etc) menus are not implemented in Linux. Everything needs to be changed using the config files mentioned in this document. For reference, here are some working and most used keybindings:
 
-Left shift - left flipper
-Right shift - right flipper
-Enter - plunger (ball launcher)
-z - left bump
-/ - right bump
-Space - bottom bump
-5 - add coins
-1 - start
-(8)(9) - volume controls
-ESC - menu
+- Left shift - left flipper
+- Right shift - right flipper
+- Enter - plunger (ball launcher)
+- z - left bump
+- / - right bump
+- Space - bottom bump
+- 5 - add coins
+- 1 - start
+- (8)(9) - volume controls
+- ESC - menu
 
 Machine operations are different between vendors, +these keys work on Data East machines and some others.+
 If you are having trouble entering the machine settings, specially to change volume levels, [Pinball.xlsx](https://github.com/user-attachments/files/18947256/Pinball.xlsx) is a spreadsheet with pinmame tables and links to tutorials for volume adjustments, ball count etc.
 
-7 - enter machine setup (feedback on DMD)
-7 - scroll through setup pages
-1 - accept
+- 7 - enter machine setup (feedback on DMD)
+- 7 - scroll through setup pages
+- 1 - accept
 
 Since we don't have access to the F's keys on VPX-Linux, you need to scroll all the way to the end of the menu (keep pressing '7' in this case) and the machine will save and reboot when the list ends.
 
