@@ -239,7 +239,7 @@ You don't need ALL those files to get the tables to run.
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
-## Linux Workaround specifics for +UltraDMD+ and ROM +Table Aliases+ :
+## Linux Workaround specifics for UltraDMD and ROM Table Aliases :
 
 ### - UltraDMD:
 
