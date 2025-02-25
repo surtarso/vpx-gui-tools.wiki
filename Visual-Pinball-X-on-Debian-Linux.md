@@ -1,6 +1,6 @@
 # Visual Pinball X on Linux
 
-*Disclaimer* : This was built using Debian 12 x86_64 on a Ryzen 5 4600G, RX 550 4gb (and/or Vega 7 APU), 16gb ddr4 with 3 monitors plugged in. I had +ZERO performance problems+ running any table and they all loaded crazy fast.
+*Disclaimer* : This was built using Debian 12 x86_64 on a Ryzen 5 4600G, RX 550 4gb (and/or Vega 7 APU), 16gb ddr4 with 3 monitors plugged in @1080 using VPX 10.8.0. I had +ZERO performance problems+ running any table and they all loaded crazy fast.
 Took me a while to figure this all out and there are still lots to add if you dig deeper (real DMD's, toys, dip switches etc). The files for a complete table are all over the internet and I left links to download them on the bottom of this document. If you're planning to play in desktop mode on a single monitor the steps are much easier to get there. You'll figure it out! =)
 Hopefully this will get VPX up and +running natively on Linux+! No _Wine_, no compromises*.
 
