@@ -6,8 +6,6 @@ Hopefully this will get VPX up and +running natively on Linux+! No _Wine_, no co
 
 ## Table of Contents
 
-Here’s the rewritten menu following the structure and style of the provided "Visualizing" example, adapting it naturally while keeping the hierarchy clear:
-
 - [Visualizing](#Visualizing)
 - [Basic Terms](#Basic-Terms)
 - [Installation](#Installation)
