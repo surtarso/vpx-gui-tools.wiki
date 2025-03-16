@@ -270,4 +270,3 @@ If you encounter any new issues, check the Wine project's bug tracker for simila
 ---
 
 *This document is intended to help developers quickly identify and resolve common VBScript issues in Visual Pinball Standalone.*
-```
