@@ -47,9 +47,11 @@ _This is how it works._
 - EM: Electro-Mechanical, the 1st pinball machines with just relays. Scores are on the backglass.
 - SS: Solid State, more modern (than EM) machines with dot matrix display.
 - LCD: LCD screen based backglass machines.
-- More machines at -> https://pinballmag.fr/en/the-different-types-of-pinball-machines/
 
-More useful terms at -> https://en.wikipedia.org/wiki/Glossary_of_pinball_terms
+>[!TIP]
+>More machines types @ -> https://pinballmag.fr/en/the-different-types-of-pinball-machines/
+>
+>More useful terms @ -> https://en.wikipedia.org/wiki/Glossary_of_pinball_terms
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
@@ -99,21 +101,25 @@ cd build/
 ./VPinballX_GL -play tables/Tom_and_Jerry/tomandjerry.vpx
 </code></pre>
 
-You can also use a simple [TUI](https://github.com/francisdb/vpxtool) or [GUI](https://github.com/surtarso/vpx-frontend) to ease the process or look for a full frontend solution like *Batocera* or *PinballY*.
+>[!TIP]
+>You can also use a simple [TUI w/ vpxtool](https://github.com/francisdb/vpxtool) or [GUI w/ VPX GUI Tools](https://github.com/surtarso/vpx-frontend) to ease the process of setting up and starting tables or look for a full front-end solution like [Batocera](https://github.com/batocera-linux/batocera.linux), [PinballY](https://github.com/mjrgh/PinballY) or [ASAPCabinetFE](https://github.com/surtarso/ASAPCabinetFE).
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
 ## Configuration:
+>[!NOTE]
+> The default configuration should give you a playable game on the main monitor in desktop mode. If that's all you want, you can start downloading tables .vpx files and trying them out!
+>
+> Some machines need to boot before working so you will need to open the table twice, once for booting and than for actually playing it. So don't worry if the tables locks on first boot.
 
-The default configuration should give you a playable game on the main monitor in desktop mode. If that's all you want, you can start downloading tables .vpx files and trying them out!
-Some machines need to boot before working so you will need to open the table twice, once for booting and than for actually playing it. So don't worry if the tables locks on first boot.
 _Keep reading this section if you plan to build a cabinet. Or just skip to [Structure](#Structure) section._
 
 The setup file to configure VPX by default is:
 <pre><code class="shell">
 ~/.vpinball/VPinballX.ini
 </code></pre>
-You can open with any text editor or use the INI Editor GUI from https://github.com/surtarso/vpx-frontend .This is recommended for new users since there are variables explanations to ease the process.
+>[!TIP]
+>You can open the INI with any text editor or use the [INI Editor GUI](https://github.com/surtarso/vpx-frontend). This is recommended for new users since there are variables explanations to ease the process.
 
 This file will have all values as empty. It will use default values unless changed.
 This INI file will configure ALL tables, from positioning and resolution to lights and controls. If you need to configure a single table differently, you can copy this file to the table folder (explained in [Structure](#Structure) ) and rename it with the same name as the .vpx file. (keeping the .ini extension)
@@ -206,36 +212,30 @@ So the most basic structure should look like this: (a table, a backglass and a r
 
 ![clipboard-202502151402-mnk3e](https://github.com/user-attachments/assets/f1333733-7b87-4fb7-a2a3-3475b7517b98)
 
-#### **IMPORTANT!**
+>[!IMPORTANT]
+> - **libpinmame (or VPinMAME)** related files (nvram, altsounds, samples etc) should be place inside pinmame/ in the table_name/ folder.
+> - _General use files like machine boots can be placed in ~/.pinmame/ and will be used by all tables, but that goes against "portable tables" philosophy._
+> - Table folders can be named anything you want.
+> - **The table .vpx, .directb2s, .vbs and .ini files must be named exactly the same.** (any name you want)
+> - **Roms and Music files should NOT be renamed.**
+> - Music files can be place alongside the .vpx _OR_
+> - You can create a music/ folder in the table_name/ folder. _OR_
+> - On a Music/ folder on the same place the executable VPinballX_GL is. (not recommended for portability). Any will work.
+> - **Some tables require a specific path for music, so just check the log if it isn't playing.**
+> - eg: Yellow Submarine table requires audio to be in: tables/table_name/EM/YELLOW/allmusic.mp3
 
-- PinMAME files:
-**libpinmame (or VPinMAME) related files (nvram, altsounds, samples etc) should be place inside pinmame/ in table_name/ folder.**
-_General use files like machine boots can be placed in ~/.pinmame/ and will be used by all tables, but that goes against "portable tables" philosophy._
-
-- +Naming convention+:
-Table folders can be named anything you want.
-!! **The table .vpx, .directb2s, .vbs and .ini files must be named exactly the same.** (any name you want)!!
-!! **Roms and Music files should NOT be renamed.** !!
-
-- Music files:
-Music files can be place alongside the .vpx _OR_
-you can create a music/ folder in the table_name/ folder. _OR_
-on a Music/ folder on the same place the executable VPinballX_GL is. (not recommended for portability)
-Any will work.
-
-!! **Some tables require a specific path for music, so just check the log if it isn't playing.** !!
-eg: Yellow Submarine table requires audio to be in: tables/table_name/EM/YELLOW/allmusic.mp3
-
-- Table portability:
-For portability, keep everything inside the table_name/ main folder. This will make backing up or sharing a table extremely easy.
+>[!NOTE]
+> For portability, keep everything inside the table_name/ main folder. This will make backing up or sharing a table extremely easy.
 _Cool fact about making the tables portable is that you can zip the table_name/ folder and rename the .zip extension to .vpxz and use it on mobile VPX_ ; )
 
 _This is how the structure should look like to be easily portable._
 
 ![clipboard-202502152251-frp75](https://github.com/user-attachments/assets/09beecdf-76ee-486c-8dfe-83d49931cd6f)
 
-You don't need ALL those files to get the tables to run.
-**A .vpx (and a ROM file if needed) is enough to play a table.** (in Desktop mode)
+>[!TIP]
+> You don't need ALL those files to get the tables to run.
+>
+> **A .vpx (and a ROM file if needed) is enough to play a table.** (in Desktop mode)
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
@@ -243,7 +243,7 @@ You don't need ALL those files to get the tables to run.
 
 ### - UltraDMD:
 
-The Linux version of FlexDMD (drop-in replacement of UltraDMD) is not able to play video files, but it can play animated gifs.
+The Linux version of FlexDMD (drop-in replacement of UltraDMD) is **not able to play video files, but it can play animated gifs**.
 So game.UltraDMD tables should be converted by editing the table script and converting the video files as follows:
 
 Extracting the table script:
@@ -267,8 +267,7 @@ for i in *.wmv; do ffmpeg -i "$i" -filter_complex "[0:v]split=2[v1][v2];[v1]pale
 This will convert all video files to animated gifs, and you are free to delete the wmvs if you want.
 Now enjoy UltraDMD tables! Playback should work just fine.
 
-##### IMPORTANT!
-
+>[!IMPORTANT]
 **Since Linux is case sensitive, if your assets are not loading, check the log on the running terminal for what the table is looking for.**
 For example, the Diablo 3 table ships with "Diablo.UltraDMD" but must be renamed to "diablo.UltraDMD" for it to be found in Linux.
 The table name does not need to match the game name in the UltraDMD folder. So diablo.UltraDMD will be read if your table is named "Diablo Pinball (JP 2024).vpx".
@@ -339,6 +338,7 @@ _Here is the structure for reference._
 
 ![clipboard-202502170819-bumnx](https://github.com/user-attachments/assets/a714ec3b-62e8-4393-9f4f-8c3dce0c2c7e)
 
+>[!NOTE]
 Although this method made it all work, new music plays and sound effects work, the log still shows "ERROR: BASS initialization error: BASS_ERROR_NOCHAN". *There is ongoing work to migrate away from BASS but that will take a while.* So for now I guess I'll call this "working". ;)
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
@@ -358,15 +358,17 @@ VPX (windows) controls not all work. The "F's" (f1, f2 etc) menus are not implem
 - (8)(9) - volume controls
 - ESC - menu
 
-Machine operations are different between vendors, +these keys work on Data East machines and some others.+
+Machine operations are different between vendors, **these keys work on Data East machines and some others.**
 If you are having trouble entering the machine settings, specially to change volume levels, [Pinball.xlsx](https://github.com/user-attachments/files/18947256/Pinball.xlsx) is a spreadsheet with pinmame tables and links to tutorials for volume adjustments, ball count etc.
 
 - 7 - enter machine setup (feedback on DMD)
 - 7 - scroll through setup pages
 - 1 - accept
 
+>[!IMPORTANT]
 Since we don't have access to the F's keys on VPX-Linux, you need to scroll all the way to the end of the menu (keep pressing '7' in this case) and the machine will save and reboot when the list ends.
 
+>[!NOTE]
 _You can always change these settings in the table's INI file, but might be a little more complicated._
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
@@ -422,7 +424,8 @@ Volume Adjustment:
 
 Sources:
 - Visual Pinball X - https://github.com/vpinball/vpinball
-- VPX Simple GUI Frontend and INI Editor - https://github.com/surtarso/vpx-frontend
+- VPX Simple GUI Tools launcher and INI Editor - https://github.com/surtarso/vpx-frontend
+- ASAPCabinetFE - https://github.com/surtarso/ASAPCabinetFE
 - vpxtool - https://github.com/francisdb/vpxtool
 
 _Special thanks to Snortt, Francisdb and Toxieainc for helping me setting things up._
