@@ -110,7 +110,8 @@ cd build/
 ## Configuration:
 >[!NOTE]
 > The default configuration should give you a playable game on the main monitor in desktop mode. If that's all you want, you can start downloading tables .vpx files and trying them out!
->
+
+>[!IMPORTANT]
 > Some machines need to boot before working so you will need to open the table twice, once for booting and than for actually playing it. So don't worry if the tables locks on first boot.
 
 _Keep reading this section if you plan to build a cabinet. Or just skip to [Structure](#Structure) section._
