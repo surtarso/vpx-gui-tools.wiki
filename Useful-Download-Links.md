@@ -1,11 +1,12 @@
 ## Downloading Table Files
+>[!NOTE]
+There is a "Virtual Pinball Chat" discord server where you can get the latest news and chat with devs.
 
 #### Tables, B2S Backglass and ROMs
 - https://www.vpforums.org/
 - https://vpuniverse.com/
 
->[!TIP]
-These will also contain most other files you will need.
+_These will also contain most other files you will need._
 
 #### DMD Colorization
 - https://vpuniverse.com/files/category/173-serum-dmd-colorizations/
