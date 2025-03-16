@@ -4,6 +4,6 @@ Welcome to the **VPX GUI Tools** wiki!
 #### Visual Pinball X
 - [VPX Install and Setup for Beginners](https://github.com/surtarso/vpx-gui-tools/wiki/Visual-Pinball-X-on-Debian-Linux)
 - [Fixing VBScripts for Standalone VPX](https://github.com/surtarso/vpx-gui-tools/wiki/Fixing-VBScripts-for-Standalone-VPX)
-- [Table and Assets Download Links](https://github.com/surtarso/vpx-gui-tools/wiki/Useful-Download-Links)
+- [Download Links for Tables and Assets](https://github.com/surtarso/vpx-gui-tools/wiki/Useful-Download-Links)
 #### VPX GUI Tools
 - Adding `VPinballX.ini` explanations to the Ini Editor
