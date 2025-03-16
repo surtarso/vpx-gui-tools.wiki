@@ -235,8 +235,11 @@ Dim WshShell : Set WshShell = CreateObject("WScript.Shell")
 GetNVramPath = WshShell.RegRead("HKEY_CURRENT_USER\Software\Freeware\Visual PinMame\globals\nvram_directory")
 ```
 
->[!IMPORTANT]
+>[!WARNING]
 There is no workaround because the Standalone version will not support `WScript.Shell`.
+
+>[!TIP]
+Sometimes you can just comment out the line.
 
 ---
 
