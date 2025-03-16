@@ -13,6 +13,7 @@ Hopefully this will get VPX up and *running natively on Linux*! No _Wine_, no co
 - [Structure](#Structure)
 - [Workaround for UltraDMD and Table Aliases](#Linux-Workaround-specifics-for-UltraDMD-and-ROM-Table-Aliases)
 - [Alternative Sounds](#Alternative-Sounds-libaltsoundso)
+- [Alternative Colors](#Alternative-Color-DMD-coloring)
 - [Basic Controls](#Basic-controls)
 - [Basic TUI Frontend](#Basic-TUI-Frontend)
 - [Table Download Links](#Table-Download-Links)
@@ -340,6 +341,22 @@ _Here is the structure for reference._
 
 >[!NOTE]
 Although this method made it all work, new music plays and sound effects work, the log still shows "ERROR: BASS initialization error: BASS_ERROR_NOCHAN". *There is ongoing work to migrate away from BASS but that will take a while.* So for now I guess I'll call this "working". ;)
+
+[Back to Top](#Visual-Pinball-X-on-Linux)
+
+## Alternative Color (DMD coloring)
+
+Alternative color is a DMD coloring process made by users to enhance table's DMD visual. They are really cool but few.
+>[!NOTE]
+The Standalone VPX can only read "Serum" (cROM) .cRZ files.
+
+_This is what the basic structure looks like._
+
+![image](https://github.com/user-attachments/assets/46224dcc-e8c6-47fc-b1fb-21fd2fb23efa)
+
+>[!IMPORTANT]
+> - The .cRZ's must be placed in /tables/<table_folder>/pinmame/AltColor/<rom_name>/rom_name.cRZ
+> - The AltColor folder must obey capitalization or it won't be read.
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
