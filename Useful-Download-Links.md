@@ -18,3 +18,6 @@ _These will also contain most other files you will need._
 
 #### Wheels
 - https://mega.nz/folder/IFsxBbCD#04cfuNEJi5hwuYxL6CvQIg
+
+#### Scripts
+- https://github.com/jsm174/vpx-standalone-scripts
