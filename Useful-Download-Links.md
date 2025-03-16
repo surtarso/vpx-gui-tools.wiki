@@ -5,6 +5,7 @@ There is a "Virtual Pinball Chat" discord server where you can get the latest ne
 #### Tables, B2S Backglass and ROMs
 - https://www.vpforums.org/
 - https://vpuniverse.com/
+- https://pinballnirvana.com/
 
 _These will also contain most other files you will need._
 
@@ -13,6 +14,7 @@ _These will also contain most other files you will need._
 
 #### Alternative Sounds
 - http://altsound.vpin24.com/
+- https://www.pinsound-community.org/
 
 #### Wheels
 - https://mega.nz/folder/IFsxBbCD#04cfuNEJi5hwuYxL6CvQIg
