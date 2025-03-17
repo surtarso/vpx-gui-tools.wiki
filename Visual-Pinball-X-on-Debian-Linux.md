@@ -14,6 +14,7 @@ Hopefully this will get VPX up and *running natively on Linux*! No _Wine_, no co
 - [Workaround for UltraDMD and Table Aliases](#Linux-Workaround-specifics-for-UltraDMD-and-ROM-Table-Aliases)
 - [Alternative Sounds](#Alternative-Sounds-libaltsoundso)
 - [Alternative Colors](#Alternative-Color-DMD-coloring)
+- [PupPacks](#PupPacks)
 - [Basic Controls](#Basic-controls)
 - [Basic TUI Frontend](#Basic-TUI-Frontend)
 - [Table Download Links](#Table-Download-Links)
@@ -230,9 +231,9 @@ So the most basic structure should look like this: (a table, a backglass and a r
 > For portability, keep everything inside the table_name/ main folder. This will make backing up or sharing a table extremely easy.
 _Cool fact about making the tables portable is that you can zip the table_name/ folder and rename the .zip extension to .vpxz and use it on mobile VPX_ ; )
 
-_This is how the structure should look like to be easily portable._
+_This is how a pinmame structure should look like to be easily portable._
 
-![clipboard-202502152251-frp75](https://github.com/user-attachments/assets/09beecdf-76ee-486c-8dfe-83d49931cd6f)
+![image](https://github.com/user-attachments/assets/e883d203-22ec-48f3-8547-5745967a5851)
 
 >[!TIP]
 > You don't need ALL those files to get the tables to run.
@@ -361,7 +362,41 @@ _This is what the basic structure looks like._
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
-## Basic controls:
+## PupPacks
+
+Pup Packs are a set of videos composed in several configurable windows. They introduce multimedia into the backglass, dmd, toppers etc.
+
+>[!IMPORTANT]
+To use Pups, download the needed files and place them in `/table_folder/pupvideos/<pup_name>/`. A proper scripted table should read them automatically.
+
+>[!TIP]
+The proper name of the pup pack will be in the .vbs script, usually the same or near the `cGamename` variable.
+
+You will need to chose your screen composition within the pup pack folder. You will encounter a series of .bat files to switch between them. These are windows batch files so open them on a text editor and reproduce what it would do manually. Mostly its about copying over some files and changing a screen.txt file. Don't be scared it's quite simple.
+
+_This is the expected structure_
+
+![image](https://github.com/user-attachments/assets/6b350546-05f8-44d6-b6f7-11b793e772c7)
+
+_A .bat file will generally look like this_
+
+![image](https://github.com/user-attachments/assets/b4c52065-8eda-4b9e-a604-6cffda117ddb)
+![image](https://github.com/user-attachments/assets/f6bc39b5-481b-4734-a507-51b6e3ce6d5b)
+
+As you can see, you just need to copy those files into the root pup folder, and that will overwrite some files, that's normal.
+
+>[!IMPORTANT]
+You will also need to edit your VPinballX.ini file to set the dimensions and locations of the PuP screens.
+
+>[!TIP]
+Add them with about the same numbers you use on regular dmd's and b2s's just so they are somewhere expected when you open the table. Than you can drag them around and take notes on the log of their positions to use on the .ini file.
+
+>[!CAUTION]
+Not all PuPs are the same, it is best practice to have a dedicated ini file for each table so you can freely move them.
+
+[Back to Top](#Visual-Pinball-X-on-Linux)
+
+## Basic controls
 
 VPX (windows) controls not all work. The "F's" (f1, f2 etc) menus are not implemented in Linux. Everything needs to be changed using the config files mentioned in this document. For reference, here are some working and most used keybindings:
 
