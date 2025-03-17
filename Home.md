@@ -6,4 +6,4 @@ Welcome to the **VPX GUI Tools** wiki!
 - [Fixing VBScripts for Standalone VPX](https://github.com/surtarso/vpx-gui-tools/wiki/Fixing-VBScripts-for-Standalone-VPX)
 - [Download Links for Tables and Assets](https://github.com/surtarso/vpx-gui-tools/wiki/Useful-Download-Links)
 #### VPX GUI Tools
-- Adding `VPinballX.ini` explanations to the Ini Editor
+- [Adding `VPinballX.ini` explanations to the Ini Editor](https://github.com/surtarso/vpx-gui-tools/wiki/Adding-VPinballX.ini-Tooltips)
