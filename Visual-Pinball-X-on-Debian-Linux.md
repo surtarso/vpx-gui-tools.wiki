@@ -14,8 +14,8 @@ Hopefully this will get VPX up and *running natively on Linux*! No _Wine_, no co
 - [Table Aliases](#Table-Aliases)
 - [UltraDMD](#UltraDMD)
 - [Alternative Sounds](#Alternative-Sounds-libaltsoundso)
-- [Alternative Colors](#Alternative-Color-DMD-coloring)
-- [PupPacks](#PupPacks)
+- [Alternative Colors](#Alternative-DMD-Color-libserumso)
+- [PupPacks](#PupPacks-libpupdmdso)
 - [Basic Controls](#Basic-controls)
 - [Basic TUI Frontend](#Basic-TUI-Frontend)
 - [Table Download Links](#Table-Download-Links)
@@ -28,7 +28,7 @@ _This is what we're building here._
 
 _This is how it works._
 
-![clipboard-202502152036-so8th](https://github.com/user-attachments/assets/83c8729f-7f0a-4ccf-898c-2b04b6cc4c4a)
+![image](https://github.com/user-attachments/assets/623ecd51-5634-4e8d-ace5-a79207f8ae61)
 
 ## Basic Terms:
 
@@ -360,7 +360,7 @@ Although this method made it all work, new music plays and sound effects work, t
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
-## Alternative Color (DMD coloring)
+## Alternative DMD Color (libserum.so)
 
 Alternative color is a DMD coloring process made by users to enhance table's DMD visual. They are really cool but few.
 >[!NOTE]
@@ -376,7 +376,7 @@ _This is what the basic structure looks like._
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
-## PupPacks
+## PupPacks (libpupdmd.so)
 
 Pup Packs are a set of videos composed in several configurable windows. They introduce multimedia into the backglass, dmd, toppers etc.
 
