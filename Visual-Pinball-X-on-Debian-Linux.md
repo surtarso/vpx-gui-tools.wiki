@@ -11,7 +11,8 @@ Hopefully this will get VPX up and *running natively on Linux*! No _Wine_, no co
 - [Installation](#Installation)
 - [Configuration](#Configuration)
 - [Structure](#Structure)
-- [Workaround for UltraDMD and Table Aliases](#Linux-Workaround-specifics-for-UltraDMD-and-ROM-Table-Aliases)
+- [Table Aliases](#Table-Aliases)
+- [UltraDMD](#UltraDMD)
 - [Alternative Sounds](#Alternative-Sounds-libaltsoundso)
 - [Alternative Colors](#Alternative-Color-DMD-coloring)
 - [PupPacks](#PupPacks)
@@ -104,7 +105,7 @@ cd build/
 </code></pre>
 
 >[!TIP]
->You can also use a simple [TUI w/ vpxtool](https://github.com/francisdb/vpxtool) or [GUI w/ VPX GUI Tools](https://github.com/surtarso/vpx-frontend) to ease the process of setting up and starting tables or look for a full front-end solution like [Batocera](https://github.com/batocera-linux/batocera.linux), [PinballY](https://github.com/mjrgh/PinballY) or [ASAPCabinetFE](https://github.com/surtarso/ASAPCabinetFE).
+>You can also use a simple [TUI w/ vpxtool](https://github.com/francisdb/vpxtool) or [GUI w/ VPX GUI Tools](https://github.com/surtarso/vpx-gui-tools) to ease the process of setting up and starting tables or look for a full front-end solution like [Batocera](https://github.com/batocera-linux/batocera.linux), [PinballY](https://github.com/mjrgh/PinballY) or [ASAPCabinetFE](https://github.com/surtarso/ASAPCabinetFE).
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
@@ -122,7 +123,7 @@ The setup file to configure VPX by default is:
 ~/.vpinball/VPinballX.ini
 </code></pre>
 >[!TIP]
->You can open the INI with any text editor or use the [INI Editor GUI](https://github.com/surtarso/vpx-frontend). This is recommended for new users since there are variables explanations to ease the process.
+>You can open the INI with any text editor or use the [INI Editor GUI](https://github.com/surtarso/vpx-gui-tools). This is recommended for new users since there are variables explanations to ease the process.
 
 This file will have all values as empty. It will use default values unless changed.
 This INI file will configure ALL tables, from positioning and resolution to lights and controls. If you need to configure a single table differently, you can copy this file to the table folder (explained in [Structure](#Structure) ) and rename it with the same name as the .vpx file. (keeping the .ini extension)
@@ -242,9 +243,38 @@ _This is how a pinmame structure should look like to be easily portable._
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
-## Linux Workaround specifics for UltraDMD and ROM Table Aliases:
+## Table Aliases:
 
-### - UltraDMD:
+Table aliases are used when multiple tables use the same ROM. Since each table has it's own nvram and configs, this will cause issues when playing multiple tables using the same ROM. ( *Do NOT rename ROMs!* )
+_In Windows, table aliases are stored in a file called VPMAlias.txt._ *This file does not work in Linux.*
+
+To (not) use alias in Linux we have to edit the .vbs file from the table and remove the alias.
+Since we have each ROM in a exclusive "portable table" structure, we don't need alias anyway.
+
+Using the _Beetle Juice_ table as an example, to avoid conflict with other tables that based on _Iron Maiden_ Table, like _Evil Dead 2_ , do the following steps:
+
+1. Extract the .vbs file from the table .vpx file
+<pre><code class="shell">
+./VPinballX_GL -ExtractVBS tables/Beetlejuice\ \(Original 2023\)/Beetlejuice\ \(Original 2023\).vpx
+</code></pre>
+_A Beetlejuice (Original 2023).vbs file will be created on that same folder._
+
+2. Open the VBS file with any text editor and look for this line at the start:
+<pre><code class="shell">
+Const cGameName = "ironmaid_btj"
+</code></pre>
+
+3. Comment the ROM alias name and use the real ROM name, in this case:
+<pre><code class="shell">
+'Const cGameName = "ironmaid_btj"
+Const cGameName = "ironmaid"
+</code></pre>
+
+4. Save and enjoy the table. The .vbs and .vpx must be named the same and must be on the same folder for VPX to read it.
+
+[Back to Top](#Visual-Pinball-X-on-Linux)
+
+## UltraDMD:
 
 The Linux version of FlexDMD (drop-in replacement of UltraDMD) is **not able to play video files, but it can play animated gifs**.
 So game.UltraDMD tables should be converted by editing the table script and converting the video files as follows:
@@ -276,35 +306,6 @@ For example, the Diablo 3 table ships with "Diablo.UltraDMD" but must be renamed
 The table name does not need to match the game name in the UltraDMD folder. So diablo.UltraDMD will be read if your table is named "Diablo Pinball (JP 2024).vpx".
 **Do not change the NAME of "game".UltraDMD folders tho, since the scripts rely on it.**
 
-### - Table Aliases:
-
-Table aliases are used when multiple tables use the same ROM. Since each table has it's own nvram and configs, this will cause issues when playing multiple tables using the same ROM. ( *Do NOT rename ROMs!* )
-_In Windows, table aliases are stored in a file called VPMAlias.txt._ *This file does not work in Linux.*
-
-To (not) use alias in Linux we have to edit the .vbs file from the table and remove the alias.
-Since we have each ROM in a exclusive "portable table" structure, we don't need alias anyway.
-
-Using the _Beetle Juice_ table as an example, to avoid conflict with other tables that based on _Iron Maiden_ Table, like _Evil Dead 2_ , do the following steps:
-
-1. Extract the .vbs file from the table .vpx file
-<pre><code class="shell">
-./VPinballX_GL -ExtractVBS tables/Beetlejuice\ \(Original 2023\)/Beetlejuice\ \(Original 2023\).vpx
-</code></pre>
-_A Beetlejuice (Original 2023).vbs file will be created on that same folder._
-
-2. Open the VBS file with any text editor and look for this line at the start:
-<pre><code class="shell">
-Const cGameName = "ironmaid_btj"
-</code></pre>
-
-3. Comment the ROM alias name and use the real ROM name, in this case:
-<pre><code class="shell">
-'Const cGameName = "ironmaid_btj"
-Const cGameName = "ironmaid"
-</code></pre>
-
-4. Save and enjoy the table. The .vbs and .vpx must be named the same and must be on the same folder for VPX to read it.
-
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
 ## Alternative Sounds (libaltsound.so)
@@ -335,7 +336,6 @@ So I tried the 'AltSound' method, using a .csv file. *You need to change from 'l
 [format]
 format = AltSound
 </code></pre>
-
 
 _Here is the structure for reference._
 
@@ -477,7 +477,7 @@ Volume Adjustment:
 
 Sources:
 - Visual Pinball X - https://github.com/vpinball/vpinball
-- VPX Simple GUI Tools launcher and INI Editor - https://github.com/surtarso/vpx-frontend
+- VPX Simple GUI Tools launcher and INI Editor - https://github.com/surtarso/vpx-gui-tools
 - ASAPCabinetFE - https://github.com/surtarso/ASAPCabinetFE
 - vpxtool - https://github.com/francisdb/vpxtool
 
