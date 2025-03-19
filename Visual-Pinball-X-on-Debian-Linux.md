@@ -490,17 +490,19 @@ Volume Adjustment:
 - [Pinball.xlsx](https://github.com/user-attachments/files/18947256/Pinball.xlsx) (Spreadsheet file with VPinMAME tables with links for volume adjustments and more)
 
 Sources:
-- Visual Pinball X - https://github.com/vpinball/vpinball
-- VPX Simple GUI Tools launcher and INI Editor - https://github.com/surtarso/vpx-gui-tools
-- ASAPCabinetFE - https://github.com/surtarso/ASAPCabinetFE
-- vpxtool - https://github.com/francisdb/vpxtool
+- [Visual Pinball X](https://github.com/vpinball/vpinball) -> https://github.com/vpinball/vpinball
+- [VPX GUI Tools and INI Editor](https://github.com/surtarso/vpx-gui-tools) -> https://github.com/surtarso/vpx-gui-tools
+- [As Simple As Possible Cabinet Front-End](https://github.com/surtarso/ASAPCabinetFE) -> https://github.com/surtarso/ASAPCabinetFE
+- [vpxtool](https://github.com/francisdb/vpxtool) by Francisdb -> https://github.com/francisdb/vpxtool
 
 _Special thanks to Snortt, Francisdb and Toxieainc for helping me setting things up._
 
 [Back to Top](#Visual-Pinball-X-on-Linux)
 
 
-
+<br>
+<br>
+<br>
 
 
 
