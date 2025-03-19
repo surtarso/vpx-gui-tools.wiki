@@ -246,6 +246,8 @@ _This is how a pinmame structure should look like to be easily portable._
 ## Table Aliases:
 
 Table aliases are used when multiple tables use the same ROM. Since each table has it's own nvram and configs, this will cause issues when playing multiple tables using the same ROM. ( *Do NOT rename ROMs!* )
+
+>[!CAUTION]
 _In Windows, table aliases are stored in a file called VPMAlias.txt._ *This file does not work in Linux.*
 
 To (not) use alias in Linux we have to edit the .vbs file from the table and remove the alias.
@@ -257,6 +259,8 @@ Using the _Beetle Juice_ table as an example, to avoid conflict with other table
 <pre><code class="shell">
 ./VPinballX_GL -ExtractVBS tables/Beetlejuice\ \(Original 2023\)/Beetlejuice\ \(Original 2023\).vpx
 </code></pre>
+
+>[!NOTE]
 _A Beetlejuice (Original 2023).vbs file will be created on that same folder._
 
 2. Open the VBS file with any text editor and look for this line at the start:
@@ -279,26 +283,36 @@ Const cGameName = "ironmaid"
 The Linux version of FlexDMD (drop-in replacement of UltraDMD) is **not able to play video files, but it can play animated gifs**.
 So game.UltraDMD tables should be converted by editing the table script and converting the video files as follows:
 
-Extracting the table script:
+1. Extracting the table script:
 <pre><code class="shell">
 ./VPinballX_GL -ExtractVBS path/to/table_name_file.vpx
 </code></pre>
 
-This will extract a .vbs file alongside the .vpx file. Its a Visual Basic script and can be open on any text editor.
-This file should have the exact same name as the .vpx for VPX to read it.
-With the file open, **use the "find and replace" function of the editor to replace all 'wmv' occurrences with 'gif'.**
+This will extract a .vbs file alongside the .vpx file. Its a Visual Basic script, you can use any text editor to replace all occurrences of wmv's to gif. 
+
+This file should have the exact same name as the .vpx for VPinballX to read it.
+
+>[!TIP]
+With the .vbs file open, **use the "find and replace" function of your editor to replace all '.wmv' occurrences with '.gif'.**
+
 Save and exit.
 
-Navigate to the game.UltraDMD folder where the videos are.
-Use the command to properly convert all UltraDMD wmv's to animated gif's using ffmpeg:
-<pre><code class="shell">
-cd tables/table_name/game.UltraDMD/
+2. Navigate to the game.UltraDMD folder, where the videos are.
 
+Use this command to properly convert all UltraDMD wmv's to animated gif's using ffmpeg:
+
+>[!CAUTION]
+Make sure you are in the root of 'game'.UltraDMD/ folder before running this command
+<pre><code class="shell">
 for i in *.wmv; do ffmpeg -i "$i" -filter_complex "[0:v]split=2[v1][v2];[v1]palettegen=stats_mode=diff:max_colors=256[pal];[v2][pal]paletteuse=dither=bayer:bayer_scale=3[out]" -map "[out]" "${i%.*}.gif"; done
 </code></pre>
 
 This will convert all video files to animated gifs, and you are free to delete the wmvs if you want.
-Now enjoy UltraDMD tables! Playback should work just fine.
+<pre><code class="shell">
+rm -rfv ./*.wmv
+</code></pre>
+
+3. Now enjoy UltraDMD tables! Playback should work just fine. (with no audio, of course)
 
 >[!IMPORTANT]
 **Since Linux is case sensitive, if your assets are not loading, check the log on the running terminal for what the table is looking for.**
