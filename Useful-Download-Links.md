@@ -2,6 +2,8 @@
 >[!NOTE]
 There is a "Virtual Pinball Chat" discord server where you can get the latest news and chat with devs.
 
+A really cool place for table updates is: https://virtual-pinball-spreadsheet.web.app/
+
 #### Tables, B2S Backglass and ROMs
 - https://www.vpforums.org/
 - https://vpuniverse.com/
