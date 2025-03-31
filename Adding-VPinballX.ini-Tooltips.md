@@ -22,5 +22,5 @@
 - Keep the explanation in a single line, no matter how long it is.
 - Separate them in sections so it's easier to maintain. (e.g., Keep **[Standalone] vars** within `// STANDALONE`)
 
->[!NOTE]
+>[!TIP]
 >`{"NewVarYoureAdding", "Explanation of said var.\nNext line so it's more readable."},`
