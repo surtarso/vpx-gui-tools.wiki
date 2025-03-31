@@ -15,6 +15,8 @@
 
 - Every new variable explanation is a key-value pair in the `VPX_TOOLTIPS` map: **`{"<variable name>", "<explanation>"}`**
 - Both the variable name and explanation **must be quoted**.
+>[!CAUTION]
+> Make sure the variable name is EXACTLY like the vpinballx.ini, case sensitive, or it won't show up.
 - End each entry with a comma " **,** " unless it’s the last entry in the map.
 - Use **\n** to break to a new line within the explanation.
 - Keep the explanation in a single line, no matter how long it is.
