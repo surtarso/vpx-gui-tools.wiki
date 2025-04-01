@@ -1,6 +1,6 @@
 ## Adding VPinballX.ini explanations to the Configuration GUI menu
 
-1. Create a fork of this repository and edit `src/utils/vpx_tooltips.h` with any text editor.
+1. Create a fork of this repository and edit [`src/utils/vpx_tooltips.h`](https://github.com/surtarso/vpx-gui-tools/blob/main/src/utils/vpx_tooltips.h) with any text editor.
 
 2. Follow the [structure](#Structure) of items already there.
 
