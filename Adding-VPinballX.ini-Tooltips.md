@@ -10,8 +10,13 @@
 
 >[!IMPORTANT]
 > _This is the accepted structure_
->
-> `{"PUPFullDMDWindowWidth", "Controls the pixel width of the PUPFullDMD window.\nThis defines how wide the PUPFullDMD window will appear on the screen."},`
+> ```
+> `{"FlexDMDWindow",
+>        "Controls the visibility of the FlexDMD (Dot Matrix Display) window.\n"
+>        "0 - Turns the DMD window off: Disables the FlexDMD window, which is often used for displaying the score and game information.\n"
+>        "1 - Turns the DMD window on: Enables the FlexDMD window to display relevant game information. (Default is 1)"
+>  },`
+> ```
 
 - Every new variable explanation is a key-value pair in the `VPX_TOOLTIPS` map: **`{"<variable name>", "<explanation>"}`**
 - Both the variable name and explanation **must be quoted**.
@@ -19,8 +24,6 @@
 > Make sure the variable name is EXACTLY like the vpinballx.ini, case sensitive, or it won't show up.
 - End each entry with a comma " **,** " unless it’s the last entry in the map.
 - Use **\n** to break to a new line within the explanation.
-- Keep the explanation in a single line, no matter how long it is.
-- Separate them in sections so it's easier to maintain. (e.g., Keep **[Standalone] vars** within `// STANDALONE`)
 
 >[!TIP]
->`{"NewVarYoureAdding", "Explanation of said var.\nNext line so it's more readable."},`
+> Use the `find` tool with the tooltip string so you don't add repeated values.
