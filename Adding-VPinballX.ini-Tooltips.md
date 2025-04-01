@@ -6,6 +6,8 @@
 
 3. Create a Pull Request.
 
+4. Get a cookie.
+
 ## Structure
 
 >[!IMPORTANT]
