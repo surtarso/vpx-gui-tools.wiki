@@ -11,11 +11,11 @@
 >[!IMPORTANT]
 > _This is the accepted structure_
 > ```
-> `{"FlexDMDWindow",
+> {"FlexDMDWindow",
 >        "Controls the visibility of the FlexDMD (Dot Matrix Display) window.\n"
 >        "0 - Turns the DMD window off: Disables the FlexDMD window, which is often used for displaying the score and game information.\n"
 >        "1 - Turns the DMD window on: Enables the FlexDMD window to display relevant game information. (Default is 1)"
->  },`
+> },
 > ```
 
 - Every new variable explanation is a key-value pair in the `VPX_TOOLTIPS` map: **`{"<variable name>", "<explanation>"}`**
